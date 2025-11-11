@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.95 scan initiated Mon Oct 13 21:31:38 2025 as: /usr/lib/nmap/nmap -sV -&#45;script=vulners,smb-vuln* -p 80,135,139,445,3389 -oX /opt/vuln-prioritizer/data/raw_scans/nmap/windows_20251013_213138.xml -&#45;open 192.168.56.106 -->
+<nmaprun scanner="nmap" args="/usr/lib/nmap/nmap -sV -&#45;script=vulners,smb-vuln* -p 80,135,139,445,3389 -oX /opt/vuln-prioritizer/data/raw_scans/nmap/windows_20251013_213138.xml -&#45;open 192.168.56.106" start="1760405498" startstr="Mon Oct 13 21:31:38 2025" version="7.95" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="5" services="80,135,139,445,3389"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.56.106" addrtype="ipv4"/>
+<address addr="08:00:27:CB:6D:0A" addrtype="mac" vendor="PCS Systemtechnik/Oracle VirtualBox virtual NIC"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1760405499" endtime="1760405510"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="192.168.56.106" addrtype="ipv4"/>
+<address addr="08:00:27:CB:6D:0A" addrtype="mac" vendor="PCS Systemtechnik/Oracle VirtualBox virtual NIC"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="2">
+<extrareasons reason="reset" count="2" proto="tcp" ports="80,3389"/>
+</extraports>
+<port protocol="tcp" portid="135"><state state="open" reason="syn-ack" reason_ttl="128"/><service name="msrpc" product="Microsoft Windows RPC" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+<port protocol="tcp" portid="139"><state state="open" reason="syn-ack" reason_ttl="128"/><service name="netbios-ssn" product="Microsoft Windows netbios-ssn" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+<port protocol="tcp" portid="445"><state state="open" reason="syn-ack" reason_ttl="128"/><service name="microsoft-ds" product="Microsoft Windows 7 - 10 microsoft-ds" extrainfo="workgroup: WORKGROUP" hostname="DESKTOP-623933V" ostype="Windows" method="probed" conf="10"><cpe>cpe:/o:microsoft:windows</cpe></service></port>
+</ports>
+<hostscript><script id="smb-vuln-ms10-054" output="false">false</script><script id="smb-vuln-ms10-061" output="NT_STATUS_ACCESS_DENIED">false</script></hostscript><times srtt="9061" rttvar="6664" to="100000"/>
+</host>
+<runstats><finished time="1760405510" timestr="Mon Oct 13 21:31:50 2025" summary="Nmap done at Mon Oct 13 21:31:50 2025; 1 IP address (1 host up) scanned in 11.62 seconds" elapsed="11.62" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

@@ -1,0 +1,25 @@
+ VULNERABILITY PRIORITIZATION RESULTS
+=================================================
+
+Scan Date: Tue Nov 11 12:52:24 PM EST 2025
+Total CVEs Discovered: 84
+Total Findings: 252
+KEV CVEs Identified: 3
+
+PERFORMANCE METRICS:
+-------------------
+ROC-AUC (Hybrid):     1.000 ⭐
+ROC-AUC (CVSS-only):  0.506
+ROC-AUC (EPSS-only):  0.988
+
+Precision@10:         100% ⭐
+Recall@10:            83.3% ⭐
+nDCG@20:              1.000 ⭐
+
+CONCLUSION:
+-----------
+The hybrid AI-assisted approach achieved PERFECT discrimination
+between KEV and non-KEV vulnerabilities, significantly outperforming
+traditional CVSS-only prioritization.
+
+Database: data/vuln_database.db

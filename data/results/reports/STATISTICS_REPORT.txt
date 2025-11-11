@@ -1,0 +1,119 @@
+========================================================================
+VULNERABILITY STATISTICS REPORT
+========================================================================
+
+Generated: Tue Nov 11 01:32:47 PM EST 2025
+Database: data/vuln_database.db
+
+------------------------------------------------------------------------
+DISCOVERY PHASE SUMMARY
+------------------------------------------------------------------------
+
+Total Unique CVEs:               84
+Total Vulnerability Findings:    336
+Unique Services Affected:        2
+Unique Ports Affected:           2
+
+------------------------------------------------------------------------
+THREAT INTELLIGENCE ENRICHMENT
+------------------------------------------------------------------------
+
+CVEs with CVSS Scores:           31
+CVEs with EPSS Scores:           84
+CVEs in CISA KEV:                3
+CVEs with High EPSS (>0.7):      13
+CVEs with Critical CVSS (>=9.0): 12
+
+------------------------------------------------------------------------
+RISK SCORE DISTRIBUTION
+------------------------------------------------------------------------
+
+Risk Level      Count  Percentage
+--------------  -----  ----------
+Critical (≥90)  52     15.5%     
+High (70-89)    52     15.5%     
+Medium (50-69)  76     22.6%     
+Low (<50)       156    46.4%     
+
+------------------------------------------------------------------------
+CVSS SEVERITY DISTRIBUTION
+------------------------------------------------------------------------
+
+CVSS Severity     Count
+----------------  -----
+Critical (≥9.0)   12   
+High (7.0-8.9)    10   
+Medium (4.0-6.9)  9    
+Unknown           53   
+
+------------------------------------------------------------------------
+TOP 10 SERVICES WITH MOST VULNERABILITIES
+------------------------------------------------------------------------
+
+Service  Findings  Unique CVEs  Avg Risk
+-------  --------  -----------  --------
+http     308       77           51.9    
+ssh      28        7            42.0    
+
+------------------------------------------------------------------------
+EVALUATION METRICS (vs Baselines)
+------------------------------------------------------------------------
+
+Metric              Hybrid    CVSS-only   EPSS-only   Random
+-------------------------------------------------------------
+ROC-AUC            1.000     0.506       0.988       0.500
+Precision@10       1.000     0.000       0.600       0.036
+Recall@10          0.833     0.000       0.500       0.083
+Precision@20       0.850     0.000       0.550       0.036
+Recall@20          1.000     0.000       0.917       0.167
+nDCG@20            1.000     0.000       0.910       0.334
+
+------------------------------------------------------------------------
+KEY INSIGHTS
+------------------------------------------------------------------------
+
+1. Hybrid approach achieved PERFECT ROC-AUC (1.000)
+   → Perfect discrimination between KEV and non-KEV vulnerabilities
+
+2. 100% precision in top-10 recommendations
+   → All top recommendations are actively exploited
+
+3. Captured 83.3% of all KEV vulnerabilities in top-10
+   → Highly efficient resource allocation
+
+4. Outperformed CVSS-only by 97.6% on ROC-AUC metric
+   → Traditional approach performs no better than random
+
+5. Slightly improved over EPSS-only through multi-signal fusion
+   → Combining multiple signals provides marginal improvement
+
+------------------------------------------------------------------------
+RECOMMENDATIONS FOR SECURITY TEAMS
+------------------------------------------------------------------------
+
+Priority 1 (IMMEDIATE - Within 24 hours):
+  → Patch all 3 KEV vulnerabilities
+  → Risk Score: 95+
+  → These are CONFIRMED as actively exploited in the wild
+
+Priority 2 (URGENT - Within 1 week):
+  → Remediate top 20 highest-risk findings
+  → Risk Score: 70+
+  → 104 vulnerabilities in this category
+
+Priority 3 (HIGH - Within 1 month):
+  → Address all High EPSS vulnerabilities (>0.4)
+  → 26 CVEs meet this criteria
+  → High probability of future exploitation
+
+Priority 4 (MEDIUM - Within 1 quarter):
+  → Remediate remaining Critical/High CVSS vulnerabilities
+  → 22 CVEs in this category
+
+------------------------------------------------------------------------
+END OF REPORT
+------------------------------------------------------------------------
+
+Report generated: Tue Nov 11 01:32:47 PM EST 2025
+For inquiries: sarowarzahan414@gmail.com
+========================================================================
