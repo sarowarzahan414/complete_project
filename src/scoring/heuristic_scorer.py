@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hybrid scoring algorithm"""
+"""Hybrid scoring algorithm - FIXED VERSION"""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
@@ -59,6 +59,41 @@ class HybristicScorer:
         
         return min(100, max(0, round(final_score, 2)))
     
+    def calculate_cvss_baseline(self, cvss_score):
+        """
+        FIXED: CVSS-only baseline with proper thresholding
+        Industry standard: threshold at CVSS 7.0 for high-risk
+        """
+        cvss = cvss_score or 0
+        
+        if cvss >= 9.0:
+            return 90  # Critical severity
+        elif cvss >= 7.0:
+            return 70  # High severity
+        elif cvss >= 4.0:
+            return 40  # Medium severity
+        else:
+            return 20  # Low severity
+    
+    def calculate_epss_baseline(self, epss_score):
+        """
+        EPSS-only baseline with proper thresholding
+        Industry standard: threshold at EPSS 0.1 (10% probability)
+        """
+        epss = epss_score or 0
+        
+        # Convert probability to 0-100 score with thresholding
+        if epss >= 0.7:
+            return 85
+        elif epss >= 0.4:
+            return 70
+        elif epss >= 0.1:
+            return 50
+        elif epss >= 0.01:
+            return 30
+        else:
+            return 15
+    
     def score_all(self):
         """Score all findings in database"""
         print("[*] Calculating hybrid risk scores...")
@@ -90,11 +125,12 @@ class HybristicScorer:
             
             asset_context = self.assets.get(asset_ip, {'exposure': 'internal', 'criticality': 'medium'})
             
+            # Calculate hybrid score
             risk_score = self.calculate_score(vuln, asset_context)
             
-            # Also calculate baselines (handle None values)
-            cvss_only = (vuln.get('cvss_score') or 0) * 10
-            epss_only = (vuln.get('epss_score') or 0) * 100
+            # FIXED: Calculate baselines with proper thresholding
+            cvss_only = self.calculate_cvss_baseline(vuln.get('cvss_score'))
+            epss_only = self.calculate_epss_baseline(vuln.get('epss_score'))
             
             conn.execute("""
                 UPDATE findings 
