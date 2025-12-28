@@ -1,4 +1,4 @@
-# AI-Assisted Vulnerability Prioritization Framework
+# Tier Based Vulnerability Prioritization Framework
 
 ## Quick Start
 
